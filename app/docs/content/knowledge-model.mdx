@@ -1,0 +1,21 @@
+# Knowledge model
+
+The knowledge layer stores durable entities, authoritative artifacts, retrieval-optimized memories, typed relationships, provenance, and workflow episodes.
+
+## Entities
+
+Canonical identities with aliases, external references, metadata, scopes, versions, and relationships. An entity can represent a repository, service, person, organization, or other durable subject.
+
+## Artifacts
+
+Authoritative lifecycle documents. Each artifact has an active immutable version, history, content hash, provenance, source references, and related entities and memories.
+
+## Memories
+
+Scoped assertions such as decisions, facts, constraints, preferences, and episodes. Memories carry importance, confidence, temporal validity, provenance, version, and embedding state.
+
+## Relationships and episodes
+
+Typed links connect the model. Workflow episodes preserve work history from epic and ticket through run, artifact, receipt, commit, PR, and tracker issue.
+
+<Callout type="note" title="Append-only history">Writes produce immutable assertions and append-only events. Transactional projections build queryable current state and can be replayed.</Callout>

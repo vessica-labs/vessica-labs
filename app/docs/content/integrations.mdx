@@ -1,0 +1,26 @@
+# Integrations
+
+Vessica orchestrates coding tools and infrastructure; it is not a model provider or a replacement for those systems.
+
+| Integration | Current role |
+| --- | --- |
+| Codex CLI | Production execution runner |
+| GitHub | Authentication, repository operations, branches, and pull requests |
+| Linear | Best-effort issue projection and workflow visibility |
+| Railway | Hosted control plane, knowledge service, Postgres, and sandboxes |
+| Claude Code, Cursor, Pi | Managed guidance; execution backends currently require simulation mode |
+| MCP clients | Optional compact adapter and tool discovery path |
+
+## Authenticate
+
+```bash
+ves auth login github
+ves auth login codex
+ves auth status --json
+```
+
+GitHub browser login delegates to the authenticated `gh` CLI. Codex login delegates to the installed `codex` CLI.
+
+## Security boundary
+
+Credentials remain in Vessica credential storage or the provider's own authenticated CLI. They are never committed with harness files or exposed through dashboard browser state.

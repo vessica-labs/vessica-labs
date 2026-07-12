@@ -1,0 +1,26 @@
+# Runs and phases
+
+The run engine owns phase transitions, sandbox provisioning, runner invocation, event streaming, artifact production, ticket coordination, resume, cancellation, and receipts.
+
+## Default phase graph
+
+`preflight → harness → plan → design → ticketize → code → build → validate → preview → pr → receipt`
+
+## Control the boundary
+
+```bash
+ves run epic <epic_id> --stop-after ticketize
+ves run epic <epic_id> --start-at code --reuse-artifacts approved
+ves run resume <run_id> --from validate
+ves run cancel <run_id>
+```
+
+Completed phases and approved artifacts are not repeated when a valid resume path exists. Mutating steps require idempotency keys internally so retries do not duplicate work.
+
+## Concurrency
+
+`--concurrency` bounds simultaneous ticket workers. The planner's dependency graph and ticket claims determine which work can actually run together.
+
+## Streaming
+
+Use the interactive terminal UI, human-readable stream, or versioned JSONL. Vessica streams model-visible output, tool activity, logs, and structured events—never hidden chain-of-thought.

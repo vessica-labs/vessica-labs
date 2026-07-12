@@ -1,0 +1,31 @@
+# Workspaces and configuration
+
+A workspace is a Git repository initialized for Vessica. It owns committed operating definitions and ignored runtime state.
+
+## Profiles
+
+```bash
+# Local solo authority
+ves init --profile solo --state sqlite --sandbox docker --runner codex
+
+# Shared coordination
+ves init --profile team --state postgres-url --db-url "$DATABASE_URL"
+```
+
+SQLite is for solo operation. Use Postgres when multiple humans or agents must coordinate against the same claims and run state.
+
+## Configuration precedence
+
+1. Command-line flags
+2. Environment variables
+3. Workspace configuration
+4. User configuration
+5. Defaults
+
+## Commit these files
+
+Commit `AGENTS.md`, the repository guidance documents, `.vessica/config.yaml`, `.vessica/harness.yaml`, `.vessica/pack.lock`, agent definitions, templates, and workflows.
+
+Do not commit caches, local state, run data, sandboxes, or secrets under `.vessica`.
+
+<Callout type="warning" title="Never hand-edit authority">After hosted promotion, do not create an ordinary writable local fallback or manually change the knowledge mode. Use the verified promotion and recovery commands.</Callout>

@@ -1,0 +1,2 @@
+import Link from 'next/link';
+export default function NotFound(){return <div className="docs-article"><div className="eyebrow">{'// 404'}</div><h1 className="doc-h1">That documentation page does not exist.</h1><p className="doc-p">The command or page may have moved while Vessica is pre-1.0. Use the documentation navigation or return to the index.</p><Link className="button button-primary" href="/docs">Documentation home</Link></div>}

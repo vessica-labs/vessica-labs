@@ -1,0 +1,60 @@
+# Quick start
+
+This flow initializes an existing Git repository, installs the default engineering harness, creates an epic, and runs it with Codex.
+
+## 1. Initialize the repository
+
+```bash
+cd your-repository
+ves init --profile solo --runner codex --repo github
+ves pack install @vessica/engineering-harness
+ves harness sync
+ves setup codex
+```
+
+Solo mode creates ignored SQLite workplan and knowledge stores. Knowledge retrieval uses FTS5/BM25 and needs no API key.
+
+## 2. Authenticate and diagnose
+
+```bash
+ves auth login github
+ves auth login codex
+ves auth status
+ves doctor
+```
+
+## 3. Create an epic
+
+```bash
+cat > epic.md <<'EOF'
+Add password reset using a short-lived token sent by email.
+
+Acceptance criteria:
+- A user can request a reset link.
+- Tokens expire and cannot be reused.
+- The flow has automated tests.
+EOF
+
+EPIC_ID=$(ves epic add \
+  --title "Add password reset" \
+  --body-file epic.md \
+  --json | jq -r '.data.id')
+```
+
+## 4. Run the full graph
+
+```bash
+ves run epic "$EPIC_ID" \
+  --concurrency 3 \
+  --preview \
+  --pr draft \
+  --stream ui
+```
+
+When the preview and draft pull request look right:
+
+```bash
+ves run approve <run_id> --merge-method squash
+```
+
+<Callout type="tip" title="Try it without a model">Set `VES_RUNNER_MODE=stub` to exercise the deterministic workflow in demos or CI without calling Codex.</Callout>

@@ -1,0 +1,29 @@
+# Teams and Railway
+
+<Availability status="preview" />
+
+Hosted mode moves coordination to Postgres, runs remote sandboxes on Railway, and uses the hosted knowledge service with Postgres, pgvector, and durable embeddings.
+
+## Promote a solo workspace
+
+```bash
+ves railway up --embedding-api-key-env EMBEDDING_API_KEY
+```
+
+The workflow provisions pinned release images, services, databases, secrets, and endpoints; migrates workplan and knowledge state; verifies health and representative context; then changes authority.
+
+## Knowledge promotion safety
+
+1. Freeze local authority.
+2. Export an ordered checksummed snapshot.
+3. Import idempotently while preserving IDs and versions.
+4. Verify counts, hashes, relationships, and event watermark.
+5. Run a representative context request.
+6. Keep a read-only SQLite recovery copy.
+7. Switch to hosted authority only after success.
+
+## Remote sandboxes
+
+Railway sandboxes receive scoped variables and network mode at launch. Disk checkpoints preserve filesystem state only; runtime variables and network policy still belong to each new sandbox invocation.
+
+<Callout type="warning" title="Early access">Hosted behavior is operational but pre-1.0. Pin versions, preserve recovery copies, and validate upgrades in a non-production workspace first.</Callout>

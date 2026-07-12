@@ -1,0 +1,28 @@
+# Artifacts and tickets
+
+Planning turns an epic into an approved package that can drive parallel execution without losing product intent.
+
+## First-class artifacts
+
+PRDs, ADRs, design specifications, and test scenarios retain immutable versions, source run, source epic, lifecycle, content hash, and relationships to downstream tickets.
+
+```bash
+ves artifact list --epic <epic_id> --json
+ves artifact show <artifact_id>
+```
+
+## Dependency-aware tickets
+
+Tickets contain scope, acceptance criteria, dependencies, and evidence requirements. Ready tickets are grouped into waves; dependencies prevent later work from being claimed prematurely.
+
+## Safe parallel coordination
+
+Claims are atomic, lease-based, and renewed by heartbeats.
+
+```bash
+ves ticket claim --next --epic <epic_id> --agent coder_01 --lease 45m
+ves ticket heartbeat <ticket_id> --agent coder_01
+ves ticket close <ticket_id> --agent coder_01 --evidence <receipt_id>
+```
+
+<Callout type="note" title="Tracker synchronization">Linear synchronization is best effort. Vessica remains authoritative for claims, dependencies, waves, artifacts, and execution evidence.</Callout>

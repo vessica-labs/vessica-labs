@@ -1,0 +1,32 @@
+# CLI reference
+
+The `ves` CLI is the primary human and agent interface.
+
+## Command groups
+
+| Group | Purpose |
+| --- | --- |
+| `init`, `doctor`, `version` | Workspace lifecycle and diagnostics |
+| `auth`, `setup` | Provider authentication and client guidance |
+| `pack`, `harness` | Install, pin, sync, audit, and update operating definitions |
+| `epic`, `artifact`, `ticket` | Plan and coordinate durable work |
+| `run`, `sandbox` | Execute, stream, resume, refine, and review |
+| `entity`, `memory`, `knowledge` | Manage and retrieve knowledge |
+| `receipt`, `trace` | Inspect evidence and execution history |
+| `dashboard`, `railway` | Visual operations and hosted infrastructure |
+| `prime` | Compact agent grammar and relevant workspace context |
+
+## Machine behavior
+
+Every agent-facing command supports `--json`. Responses use versioned envelopes, stable type-prefixed IDs, structured errors, and explicit unavailable values.
+
+Mutations accept idempotency keys internally or explicitly. Destructive actions such as cancel, destroy, rollback, or authority migration require confirmation unless a deliberate non-interactive override is supplied.
+
+## Discovery
+
+```bash
+ves --help
+ves <command> --help
+ves prime --for codex
+ves version --json
+```

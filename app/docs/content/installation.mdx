@@ -1,0 +1,38 @@
+# Install and prerequisites
+
+The quickest installation uses Go. Release archives are also published for macOS, Linux, and Windows.
+
+## Install with Go
+
+```bash
+go install github.com/vessica-labs/vessica-cli/cmd/ves@latest
+export PATH="$(go env GOPATH)/bin:$PATH"
+ves version
+```
+
+Go 1.25 or newer is required by the current release.
+
+## What you need
+
+| Tool | Required for |
+| --- | --- |
+| Git | Every workspace |
+| Codex CLI | Production agent runs |
+| Docker | Local isolated runs and previews |
+| GitHub CLI (`gh`) | Browser-based GitHub login |
+| Node.js 24+ | Building Vessica or working on Node repositories |
+| Postgres | Shared or hosted state only |
+| Railway CLI | Hosted promotion only |
+
+Run diagnostics from the target repository:
+
+```bash
+ves doctor
+ves doctor --json
+```
+
+## Release archives
+
+Download the archive and `checksums.txt` from [GitHub Releases](https://github.com/vessica-labs/vessica-cli/releases/latest). Verify the checksum before installing the binary into a directory on `PATH`.
+
+<Callout type="note" title="Embedded dashboard">Installed release archives already contain the compiled dashboard. They do not need Node.js to run `ves dashboard`.</Callout>

@@ -1,0 +1,34 @@
+# Architecture decisions
+
+The public system shape follows several approved product and architecture decisions.
+
+## CLI-first, Go core
+
+The primary interface is a fast, scriptable `ves` binary. Go provides native distribution, subprocess and filesystem orchestration, concurrency, and an embeddable local knowledge core. MCP remains an adapter rather than the product center.
+
+## SQLite solo, Postgres shared
+
+SQLite gives a low-friction local workspace. Postgres provides the concurrency and network authority required for teams, hosted coordination, and remote sandboxes.
+
+## Pinned, committed harness definitions
+
+Agent roles, prompts, templates, workflows, and architectural constraints are reviewable repository infrastructure. Runtime state and secrets remain ignored.
+
+## Phase-addressable DAG and append-only events
+
+Explicit phases make the workflow resumable. The universal event substrate powers live streams, audit, diagnostics, previews, traces, and receipts.
+
+## Embedded dashboard
+
+The React dashboard compiles into the `ves` binary. Local and hosted transports call shared Go application services and stream ordered events over SSE.
+
+## Separate hosted knowledge service, shared embedded core
+
+Solo mode embeds the same domain model against SQLite. Hosted mode runs an authenticated service against Postgres and pgvector. Exactly one side is authoritative during normal operation.
+
+## Source decisions
+
+- [Vessica v1 ADR](https://github.com/vessica-labs/vessica-cli/blob/main/docs/Vessica_v1_ADR.md)
+- [Knowledge Layer ADR](https://github.com/vessica-labs/vessica-cli/blob/main/docs/Vessica_Knowledge_Layer_v1_ADR.md)
+- [Dashboard ADR](https://github.com/vessica-labs/vessica-cli/blob/main/docs/Vessica_Dashboard_v1_ADR.md)
+- [Knowledge Server OpenAPI](https://github.com/vessica-labs/vessica-knowledge-server/blob/main/openapi.yaml)

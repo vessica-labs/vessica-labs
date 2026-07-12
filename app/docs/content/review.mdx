@@ -1,0 +1,21 @@
+# Events, previews, and pull requests
+
+Review is an evidence workflow, not a final summary screen.
+
+## Event stream
+
+Append-only run events preserve agent progress, tool activity, test results, validation, cost updates, preview state, and pull-request actions. Streams can reconnect from the last acknowledged sequence.
+
+## Live preview
+
+Preview-enabled runs start the repository's configured development server in the integration checkout. Vessica forwards the configured port and keeps the preview attached through review.
+
+## Refinement
+
+An authorized reviewer can submit a targeted prompt to a retained, inactive sandbox. The refinement is recorded as a run event, streams new agent activity, reports changed files and checks, and refreshes the preview.
+
+## Pull request and approval
+
+The sandbox pushes its branch, the integration workflow produces a coherent draft PR, and the receipt links the result. Approval, request-changes, rollback, cancellation, and retention controls are state-gated and audited.
+
+<Callout type="warning" title="Preview isolation">A preview is application content, not a trusted control-plane surface. Hosted previews use isolated authority, restrictive cookies, and explicit expiry.</Callout>

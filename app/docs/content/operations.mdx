@@ -1,0 +1,35 @@
+# Operations and troubleshooting
+
+Start with Vessica's own diagnostics, then inspect the named dependency only when a check identifies it.
+
+```bash
+ves doctor --json
+ves dashboard status --json
+ves auth status --json
+```
+
+## Knowledge service readiness
+
+Hosted `/readyz` distinguishes API, database, migrations, embedding worker, and index state. `index: catching_up` is healthy after imports or write bursts; lexical retrieval remains available while embeddings are pending.
+
+## Common failures
+
+### A local run cannot start
+
+Confirm Docker is available, Codex is authenticated, the repository has an `origin`, and the harness preview/build commands match the project.
+
+### Hosted CLI is unauthorized
+
+Reconnect the workspace or rerun the supported Railway promotion workflow. Never paste bearer tokens into plugin or repository files.
+
+### Hosted context is lexical
+
+Check the embedding credential and readiness response. Provider failures deliberately degrade requests to lexical retrieval.
+
+### Promotion verification fails
+
+Keep SQLite authoritative. Compare snapshot counts and event watermark, inspect service logs, and retry the same promotion.
+
+## Upgrades
+
+Pin release versions for hosted images. Read release notes, run diagnostics, audit the harness, and validate representative context and run flows after upgrading.

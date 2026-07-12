@@ -1,0 +1,32 @@
+# Welcome to Vessica
+
+Vessica is a local-first engineering control plane for coding agents. It turns a Git repository into a durable workflow for planning, coding, validation, previews, pull requests, and evidence.
+
+<Callout type="warning" title="Pre-1.0 software">The local workflow is usable today, but command contracts, pack formats, and hosted behavior may evolve before the first stable release. Codex is the production runner in the current release.</Callout>
+
+## What problem does it solve?
+
+Coding agents are good at producing code. The harder problem is everything around the code: preserving context, coordinating parallel work, validating a coherent result, giving a human something real to review, and recording what happened.
+
+| Without a harness | With Vessica |
+| --- | --- |
+| Context lives in chat history | Versioned artifacts and durable knowledge live with the workspace |
+| Plans drift away from implementation | Artifacts and tickets remain tied to one epic and run |
+| Parallel agents collide | Claims, leases, dependencies, and waves coordinate work |
+| A final diff is the only evidence | Events, checks, previews, PRs, and receipts remain inspectable |
+
+## The shortest path
+
+1. [Install `ves`](/docs/installation).
+2. Initialize an existing Git repository.
+3. Install the default engineering harness.
+4. Create an epic from a clear engineering intent.
+5. Run it with Codex, a live preview, and a draft pull request.
+6. Inspect the evidence and approve or refine the result.
+
+```bash
+go install github.com/vessica-labs/vessica-cli/cmd/ves@latest
+ves version
+```
+
+<Callout type="tip" title="Agents use the same interface">Every agent-facing command supports stable JSON output. `ves prime --for codex` teaches the compact grammar and retrieves relevant workspace context.</Callout>

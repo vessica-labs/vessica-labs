@@ -1,0 +1,20 @@
+# Receipts and traces
+
+Every run produces a receipt. It is the durable index of what happened and the evidence available to support that conclusion.
+
+## A receipt records
+
+- Epic, tickets, artifact set, run, and phase history.
+- Agents, models, runner configuration, and available cost metadata.
+- Branches, commits, changed files, pull request, and merge result.
+- Builds, tests, validation evidence, preview, and review actions.
+- Failures, retries, blockers, human input, and unavailable metrics.
+
+```bash
+ves receipt show <receipt_id> --json
+ves trace show <trace_id>
+```
+
+Receipts are immutable after finalization. They may reference raw traces and events that have separate access controls and retention policies.
+
+<Callout type="tip" title="Trust through explicit absence">When a provider does not expose cost or model metadata, Vessica marks it unavailable instead of guessing.</Callout>

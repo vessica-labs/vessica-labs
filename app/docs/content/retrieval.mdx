@@ -1,0 +1,23 @@
+# Retrieval and context
+
+`ves knowledge context` assembles active artifacts, instructions, relevant entities, decisions, facts, and work episodes for a specific task.
+
+```bash
+ves knowledge context --query "password reset security decisions" --json
+```
+
+## Solo retrieval
+
+Solo mode uses SQLite FTS5 and BM25 lexical ranking. It reports `retrieval_mode: lexical` and `embedding_state: not_configured`. No API key or local model is required.
+
+## Hosted retrieval
+
+Hosted mode combines lexical and semantic signals through Postgres and pgvector. Embedding jobs are durable, asynchronous, bounded-retry records. Pending or failed embeddings never hide a memory from lexical retrieval.
+
+## Explainability
+
+Context responses expose ranking version, component weights, deterministic artifact policy, context order, instruction override rules, raw memory scores, and artifact selection reasons.
+
+## Scoping
+
+Workspace, repository, entity, lifecycle, provenance, and time filters keep retrieval relevant and prevent unrelated work from dominating the context window.

@@ -1,0 +1,38 @@
+# Your first epic
+
+An epic is the durable intent for a body of engineering work. It becomes the root for planning artifacts, a dependency-aware ticket graph, one or more runs, and the final receipt.
+
+## Write useful intent
+
+Include the outcome, important constraints, and observable acceptance criteria. Avoid prescribing every implementation detail unless it is already a product or architecture decision.
+
+```bash
+ves epic add --title "Add password reset" --body-file epic.md
+ves epic show <epic_id> --json
+```
+
+## Choose the workflow boundary
+
+Run everything in one continuous graph:
+
+```bash
+ves run epic <epic_id> --concurrency 3 --preview --pr draft
+```
+
+Or stop after the planning package is ready for review:
+
+```bash
+ves run epic <epic_id> --stop-after ticketize
+```
+
+Later, reuse those approved artifacts:
+
+```bash
+ves run epic <epic_id> --start-at code --reuse-artifacts approved
+```
+
+## Inspect before approval
+
+Check the active phase, event stream, changed files, build evidence, validation results, live preview, draft PR, and receipt. A prose summary is orientation—not the evidence itself.
+
+<Callout type="warning" title="Human authority">Approval, rollback, destructive sandbox actions, and authority promotion require explicit confirmation. Do not automate them through a prompt unless that authority is deliberate.</Callout>

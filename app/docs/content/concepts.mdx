@@ -1,0 +1,24 @@
+# Core concepts
+
+Vessica gives each important part of the engineering process an explicit identity and lifecycle.
+
+| Object | Purpose |
+| --- | --- |
+| Workspace | Repository, configuration, state authority, and integrations |
+| Harness | Versioned instructions, architecture rules, templates, and workflow definitions |
+| Epic | Durable intent for a body of work |
+| Artifact | Versioned authoritative output such as a PRD, ADR, design, or test plan |
+| Ticket | Executable work item with dependencies and acceptance criteria |
+| Wave | Tickets that are ready to execute concurrently |
+| Run | One phase-addressable execution of an epic or ticket |
+| Sandbox | Isolated checkout and runtime for agent work |
+| Event | Append-only progress, tool, validation, preview, and PR record |
+| Receipt | Immutable summary and evidence index for a completed run |
+
+## Source of truth
+
+Vessica owns epics, tickets, artifacts, claims, waves, and run state. GitHub, Linear, and Jira are integrations or mirrors, not the authority for Vessica-specific coordination semantics.
+
+## Authority versus memory
+
+Planning outputs are artifacts, not loose memories. Memory helps retrieve relevant decisions, facts, constraints, preferences, and work episodes; artifacts retain explicit versioning, approval, and lifecycle.

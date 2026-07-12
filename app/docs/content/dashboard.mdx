@@ -1,0 +1,27 @@
+# Dashboard
+
+The Vessica dashboard is the visual operating surface for local and Railway-hosted workspaces. It complements conversational use and the CLI; it does not replace either.
+
+```bash
+ves dashboard --open
+ves dashboard status --json
+```
+
+## What it shows
+
+- Workspace, database, knowledge-service, integration, and sandbox health.
+- Active runs, phases, tickets, agents, events, artifacts, and evidence.
+- Live previews, pull requests, receipts, and review controls.
+- Read-oriented knowledge search and relationship views.
+- Guided Railway promotion from a local workspace.
+- Version-matched documentation embedded in the `ves` binary.
+
+## Local security
+
+The dashboard binds to loopback by default, exchanges a short-lived launch token for a browser session, and protects mutations against cross-site requests. Provider credentials and database URLs never enter the browser.
+
+## Hosted security
+
+Hosted mode uses user sessions, workspace membership, role-based actions, CSRF protection, secure cookies, and audit records. Preview authority remains isolated from control-plane authority.
+
+<Callout type="note" title="Same application services">Dashboard actions and CLI commands call the same Go application services, so validation, state transitions, idempotency, evidence, and audit behavior stay equivalent.</Callout>

@@ -1,0 +1,30 @@
+# Engineering harness
+
+The harness defines how agents should work in a repository. It is reviewable infrastructure: pinned, versioned, forkable, and committed alongside the code it governs.
+
+```bash
+ves pack install @vessica/engineering-harness
+ves harness sync
+ves harness status --json
+ves harness audit --json
+```
+
+## What the default harness contains
+
+- Product, architecture, design, planning, coding, build, QA, and validation roles.
+- PRD, ADR, design, test-scenario, and ticket templates.
+- A phase-addressable software epic workflow.
+- Repository guidance for architecture, design, deployment, testing, and security.
+- Architecture-lint rules that encode repository boundaries.
+
+## Pinning and updates
+
+Runs use the pack resolved in `.vessica/pack.lock`. Vessica never silently pulls newer agent instructions during a run.
+
+```bash
+ves pack update @vessica/engineering-harness
+ves harness sync
+ves harness audit
+```
+
+Fork [the public engineering harness](https://github.com/vessica-labs/engineering-harness) when your organization needs different roles, templates, validation policy, or workflow structure.
