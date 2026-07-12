@@ -7,7 +7,7 @@ const sans = Geist({ variable: '--font-sans', subsets: ['latin'] });
 const mono = Geist_Mono({ variable: '--font-mono', subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://vessica-cli.mkropp.chatgpt.site'),
+  metadataBase: new URL('https://vessica-labs-production.up.railway.app'),
   title: { default: 'Vessica CLI — The operating layer for coding agents', template: '%s · Vessica CLI' },
   description: 'A local-first engineering control plane for durable planning, parallel execution, previews, pull requests, and evidence.',
   icons: { icon: '/favicon.svg' },
