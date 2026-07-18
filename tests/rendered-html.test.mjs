@@ -8,7 +8,7 @@ const env={ASSETS:{fetch:async()=>new Response('Not found',{status:404})}};
 const ctx={waitUntil(){},passThroughOnException(){}};
 async function render(path='/'){return worker.fetch(new Request(`http://localhost${path}`,{headers:{accept:'text/html'}}),env,ctx)}
 
-test('server-renders the product homepage',async()=>{const response=await render();assert.equal(response.status,200);const html=await response.text();assert.match(html,/Vessica CLI/);assert.match(html,/From intent to/);assert.match(html,/go install github\.com\/vessica-labs\/vessica-cli\/cmd\/ves@latest/);assert.doesNotMatch(html,/codex-preview|Your site is taking shape/)});
+test('server-renders the product homepage',async()=>{const response=await render();assert.equal(response.status,200);const html=await response.text();assert.match(html,/Vessica CLI/);assert.match(html,/From intent to/);assert.match(html,/Hosted benchmark ready/);assert.match(html,/go install github\.com\/vessica-labs\/vessica-cli\/cmd\/ves@latest/);assert.doesNotMatch(html,/codex-preview|Your site is taking shape/)});
 
 test('serves marketing and documentation routes',async()=>{for(const path of ['/product','/knowledge','/roadmap','/docs','/docs/quick-start','/docs/architecture']){const response=await render(path);assert.equal(response.status,200,path);assert.match(response.headers.get('content-type')??'',/^text\/html\b/i)}});
 
