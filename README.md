@@ -21,11 +21,30 @@ This starter does not use `wrangler.jsonc`.
 ## Included Shape
 
 - edit site code under `app/`
-- `.openai/hosting.json` declares optional Sites D1 and R2 bindings
+- `.openai/hosting.json` declares the Sites D1 binding used by the homepage visitor counter
 - `vite.config.ts` simulates declared bindings for local development
-- `db/schema.ts` starts intentionally empty
+- `db/schema.ts` defines the aggregate homepage counter table
 - `examples/d1/` contains an optional D1 example surface
 - `drizzle.config.ts` supports local migration generation when needed
+
+## Homepage visitor counter
+
+The home page uses the deployed `DB` D1 binding and the migration in
+`drizzle/` to retain one aggregate count. It stores no IP addresses, user
+agents, visitor records, or cookie values. An opaque, HttpOnly first-party
+cookie prevents an eligible browser from incrementing again until it expires.
+
+Configure these optional Cloudflare Worker runtime variables in the hosting
+environment (not in client code):
+
+| Variable | Default | Purpose |
+| --- | ---: | --- |
+| `VISITOR_COUNTER_INITIAL_SEED` | `0` | Count used before the first atomic increment. |
+| `VISITOR_COUNTER_MIN_VISIBLE_COUNT` | `1` | Minimum persisted count that is rendered. |
+| `VISITOR_COUNTER_MARKER_MAX_AGE_SECONDS` | `31536000` | Lifetime of the opaque browser marker. |
+
+Invalid values fall back to their defaults. If D1 is unavailable or its table
+has not been migrated, the homepage still renders and omits the counter.
 
 ## Workspace Auth Headers
 
