@@ -21,6 +21,16 @@ Completed phases and approved artifacts are not repeated when a valid resume pat
 
 `--concurrency` bounds simultaneous ticket workers. The planner's dependency graph and ticket claims determine which work can actually run together.
 
+## Timing
+
+Run timing uses distinct measurement boundaries:
+
+- **Infrastructure startup** covers preparing and starting the runtime environment, including any reported startup-stage breakdown.
+- **Workflow phase time** covers time attributed to workflow execution phases.
+- **End-to-end wall time** covers the total observed duration from the run request until completion.
+
+Concurrent or overlapping activity can contribute to more than one component duration during the same interval. Do not add component durations together to infer end-to-end wall time.
+
 ## Streaming
 
 Use the interactive terminal UI, human-readable stream, or versioned JSONL. Vessica streams model-visible output, tool activity, logs, and structured events—never hidden chain-of-thought.
