@@ -22,6 +22,20 @@ Every agent-facing command supports `--json`. Responses use versioned envelopes,
 
 Mutations accept idempotency keys internally or explicitly. Destructive actions such as cancel, destroy, rollback, or authority migration require confirmation unless a deliberate non-interactive override is supplied.
 
+## Run inspection
+
+```bash
+ves run watch <run_id> --jsonl --after-seq <last_seq>
+```
+
+`--jsonl` emits live run events. After reconnecting, supply the last received sequence through `--after-seq` to resume after that event.
+
+```bash
+ves run receipt <run_id> --json
+```
+
+For a completed run, the JSON receipt reports `infrastructure` for infrastructure elapsed spans and `wall_elapsed` for wall elapsed time.
+
 ## Discovery
 
 ```bash
