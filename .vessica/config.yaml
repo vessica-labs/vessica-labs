@@ -1,0 +1,12 @@
+apiVersion: vessica.dev/v1
+kind: RepositoryAttachment
+workspace:
+    id: ws_tbg0i54y6n
+    endpoint: https://control-plane-production-0006.up.railway.app
+    provider: railway
+repository:
+    id: repo_igfo77qxxm
+    remote: git@github.com:vessica-labs/vessica-labs.git
+harness:
+    pack: '@vessica/engineering-harness'
+    version: v1.0.0
