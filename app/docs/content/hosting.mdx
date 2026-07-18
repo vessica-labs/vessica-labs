@@ -26,4 +26,6 @@ The workflow provisions pinned release images, services, databases, secrets, and
 
 Railway sandboxes receive scoped variables and network mode at launch. Disk checkpoints preserve filesystem state only; runtime variables and network policy still belong to each new sandbox invocation.
 
+Warm Vessica runs restore a repository checkpoint and fetch only the incremental Git diff.
+
 <Callout type="warning" title="Early access">Hosted behavior is operational but pre-1.0. Pin versions, preserve recovery copies, and validate upgrades in a non-production workspace first.</Callout>
