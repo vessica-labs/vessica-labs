@@ -40,3 +40,6 @@ next-env.d.ts
 /.wrangler/
 /outputs/
 /work/
+
+# Vessica local runtime state (repository harness configuration remains tracked)
+/.vessica/state/
