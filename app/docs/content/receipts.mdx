@@ -17,4 +17,10 @@ ves trace show <trace_id>
 
 Receipts are immutable after finalization. They may reference raw traces and events that have separate access controls and retention policies.
 
+## Timing fields
+
+- **Elapsed workflow time** (`elapsed`) measures time attributed to execution of the completed workflow. Use it to understand the workflow's execution duration, rather than the full request lifecycle.
+- **Wall elapsed time** (`wall_elapsed`) measures the observed request-to-finish duration. It includes the full elapsed boundary for the run, so it can be longer than workflow execution time.
+- **Infrastructure timing breakdown** (`infrastructure`), when present on a receipt, reports spans for infrastructure stages. It provides detail about environment preparation and startup that the receipt exposes; its individual stages may be unavailable or overlap with other timing categories, so do not add them to infer wall elapsed time.
+
 <Callout type="tip" title="Trust through explicit absence">When a provider does not expose cost or model metadata, Vessica marks it unavailable instead of guessing.</Callout>
