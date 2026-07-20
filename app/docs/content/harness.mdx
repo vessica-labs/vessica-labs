@@ -2,6 +2,8 @@
 
 The harness defines how agents should work in a repository. It is reviewable infrastructure: pinned, versioned, forkable, and committed alongside the code it governs.
 
+During `ves up`, Vessica inspects the repository's ecosystems, workspace roots, lockfiles, and existing commands. When no harness exists, it creates a stack-aware starting contract and uses that same evidence to prepare the repository checkpoint.
+
 ```bash
 ves pack install @vessica/engineering-harness
 ves harness sync
@@ -28,3 +30,5 @@ ves harness audit
 ```
 
 Fork [the public engineering harness](https://github.com/vessica-labs/engineering-harness) when your organization needs different roles, templates, validation policy, or workflow structure.
+
+<Callout type="note" title="Harness and environment stay aligned">Changes to lockfiles, harness gates, or the pinned toolchain change the repository fingerprint. Vessica refreshes dependencies or prepares a new checkpoint instead of silently running against an incompatible snapshot.</Callout>

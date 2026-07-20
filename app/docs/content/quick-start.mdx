@@ -1,27 +1,26 @@
 # Quick start
 
-This flow initializes an existing Git repository, installs the default engineering harness, creates an epic, and runs it with Codex.
+This hosted-first flow attaches an existing pushed Git repository, prepares its stack-specific harness and cloud checkpoint, then runs an epic with parallel Codex workers.
 
-## 1. Initialize the repository
+## 1. Confirm the repository remote
 
 ```bash
 cd your-repository
-ves init --profile solo --runner codex --repo github
-ves pack install @vessica/engineering-harness
-ves harness sync
-ves setup codex
+git remote get-url origin
+git ls-remote origin
 ```
 
-Solo mode creates ignored SQLite workplan and knowledge stores. Knowledge retrieval uses FTS5/BM25 and needs no API key.
+Vessica uses the remote to create isolated sandboxes, push branches, and open draft pull requests.
 
-## 2. Authenticate and diagnose
+## 2. Bring up Vessica
 
 ```bash
-ves auth login github
-ves auth login codex
-ves auth status
-ves doctor
+ves up
 ```
+
+`ves up` authenticates providers when necessary, discovers or creates the Vessica Railway installation, attaches the repository, creates a missing engineering harness, and prepares the runner checkpoint. Setup is stage-based and resumable.
+
+The first repository scan records the detected ecosystems, workspace roots, package managers, required tools, harness commands, and installed dependencies in a purpose-built checkpoint. Later runs restore that checkpoint and fetch only the Git delta when the environment contract is unchanged.
 
 ## 3. Create an epic
 
@@ -38,10 +37,10 @@ EOF
 EPIC_ID=$(ves epic add \
   --title "Add password reset" \
   --body-file epic.md \
-  --json | jq -r '.data.id')
+  --json | jq -r '.data.epic.id')
 ```
 
-## 4. Run the full graph
+## 4. Run the cloud factory
 
 ```bash
 ves run epic "$EPIC_ID" \
@@ -51,10 +50,18 @@ ves run epic "$EPIC_ID" \
   --stream ui
 ```
 
-When the preview and draft pull request look right:
+Ready tickets execute concurrently in isolated Railway sandboxes. Vessica integrates the branches, runs the repository harness, publishes the preview and draft PR, and records the receipt.
+
+## 5. Open the control plane
+
+```bash
+ves dashboard --open
+```
+
+Inspect phases, agents, sandboxes, artifacts, memories, validation evidence, the live preview, and the pull request before approving the result.
 
 ```bash
 ves run approve <run_id> --merge-method squash
 ```
 
-<Callout type="tip" title="Try it without a model">Set `VES_RUNNER_MODE=stub` to exercise the deterministic workflow in demos or CI without calling Codex.</Callout>
+<Callout type="tip" title="No embeddings key required">Hosted lexical retrieval is healthy immediately. Semantic-hybrid search is an optional upgrade, not a quick-start dependency.</Callout>

@@ -1,38 +1,45 @@
 # Install and prerequisites
 
-The quickest installation uses Go. Release archives are also published for macOS, Linux, and Windows.
+Vessica ships as one Go binary. The fastest install is one command; release archives are also available for macOS, Linux, and Windows.
 
-## Install with Go
+## One-command install
 
 ```bash
 go install github.com/vessica-labs/vessica-cli/cmd/ves@latest
+```
+
+Make sure the Go bin directory is on `PATH`, then verify the install:
+
+```bash
 export PATH="$(go env GOPATH)/bin:$PATH"
 ves version
 ```
 
-Go 1.25 or newer is required by the current release.
+Go 1.25 or newer is required when installing this way. Published release archives contain the standalone binary and do not require Go or Node.js at runtime.
 
 ## What you need
 
 | Tool | Required for |
 | --- | --- |
-| Git | Every workspace |
-| Codex CLI | Production agent runs |
-| Docker | Local isolated runs and previews |
+| Git | Every repository |
+| Codex CLI | Production cloud worker runs |
 | GitHub CLI (`gh`) | Browser-based GitHub login |
-| Node.js 24+ | Building Vessica or working on Node repositories |
-| Postgres | Shared or hosted state only |
-| Railway CLI | Hosted promotion only |
+| Railway CLI | Hosted control plane and sandboxes; `ves up` installs or verifies it |
+| Docker | Explicit local contributor/test workflows only |
+| Node.js 24+ | Building Vessica from source or working on Node repositories |
 
-Run diagnostics from the target repository:
+Postgres, the knowledge service, dashboard, and cloud worker infrastructure are provisioned by `ves up`; they are not separate workstation installs.
+
+## Codex plugin
+
+The first-party Codex plugin teaches the agent how to set up Vessica, create and dispatch epics, monitor runs, retrieve knowledge, refine retained previews, and review evidence. Its bootstrap path verifies the matching release archive and checksum.
 
 ```bash
-ves doctor
-ves doctor --json
+ves setup codex --plugin --json
 ```
 
 ## Release archives
 
 Download the archive and `checksums.txt` from [GitHub Releases](https://github.com/vessica-labs/vessica-cli/releases/latest). Verify the checksum before installing the binary into a directory on `PATH`.
 
-<Callout type="note" title="Embedded dashboard">Installed release archives already contain the compiled dashboard. They do not need Node.js to run `ves dashboard`.</Callout>
+<Callout type="note" title="Everything important ships together">Release archives already contain the compiled control-plane dashboard and version-matched documentation. You do not deploy or install a separate UI.</Callout>

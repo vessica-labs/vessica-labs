@@ -2,33 +2,33 @@
 
 The public system shape follows several approved product and architecture decisions.
 
-## CLI-first, Go core
+## Hosted-first, CLI-controlled
 
-The primary interface is a fast, scriptable `ves` binary. Go provides native distribution, subprocess and filesystem orchestration, concurrency, and an embeddable local knowledge core. MCP remains an adapter rather than the product center.
+The primary interface is one fast, scriptable `ves` binary. `ves up` creates or discovers the hosted control plane, knowledge service, Postgres authority, and Railway sandbox environment. Local SQLite and Docker are explicit contributor and recovery utilities, not the normal onboarding path.
 
-## SQLite solo, Postgres shared
+## One Go binary
 
-SQLite gives a low-friction local workspace. Postgres provides the concurrency and network authority required for teams, hosted coordination, and remote sandboxes.
+Go provides native distribution, subprocess orchestration, concurrency, and a stable agent-safe command surface. The compiled dashboard and version-matched documentation are embedded in the same binary. MCP and plugins remain adapters rather than alternate product centers.
+
+## Purpose-built cloud environments
+
+A pinned toolchain checkpoint supplies the verified worker baseline. Each repository gets a derived checkpoint containing its clean checkout, detected ecosystem contract, installed dependencies, and caches. Every run forks a new filesystem; secrets and network policy are injected separately.
 
 ## Pinned, committed harness definitions
 
-Agent roles, prompts, templates, workflows, and architectural constraints are reviewable repository infrastructure. Runtime state and secrets remain ignored.
+Agent roles, prompts, templates, workflows, validation commands, and architectural constraints are reviewable repository infrastructure. Runtime state and secrets remain outside Git.
 
 ## Phase-addressable DAG and append-only events
 
-Explicit phases make the workflow resumable. The universal event substrate powers live streams, audit, diagnostics, previews, traces, and receipts.
+Explicit phases make the workflow resumable. Atomic ticket claims, dependencies, leases, and waves coordinate parallel work. Ordered events power live streams, audit, diagnostics, previews, traces, and receipts.
 
-## Embedded dashboard
+## Hosted knowledge, optional semantics
 
-The React dashboard compiles into the `ves` binary. Local and hosted transports call shared Go application services and stream ordered events over SSE.
-
-## Separate hosted knowledge service, shared embedded core
-
-Solo mode embeds the same domain model against SQLite. Hosted mode runs an authenticated service against Postgres and pgvector. Exactly one side is authoritative during normal operation.
+The knowledge service uses Postgres as durable authority and provides lexical retrieval immediately. Optional pgvector-backed semantic retrieval adds durable embedding jobs without becoming a prerequisite for setup or recall.
 
 ## Source decisions
 
-- [Vessica v1 ADR](https://github.com/vessica-labs/vessica-cli/blob/main/docs/Vessica_v1_ADR.md)
+- [Hosted-first quickstart ADR](https://github.com/vessica-labs/vessica-cli/blob/main/docs/Vessica_Hosted_First_Quickstart_ADR.md)
+- [Repository checkpoint acceleration plan](https://github.com/vessica-labs/vessica-cli/blob/main/docs/Repository_Checkpoint_Acceleration_Plan.md)
 - [Knowledge Layer ADR](https://github.com/vessica-labs/vessica-cli/blob/main/docs/Vessica_Knowledge_Layer_v1_ADR.md)
 - [Dashboard ADR](https://github.com/vessica-labs/vessica-cli/blob/main/docs/Vessica_Dashboard_v1_ADR.md)
-- [Knowledge Server OpenAPI](https://github.com/vessica-labs/vessica-knowledge-server/blob/main/openapi.yaml)

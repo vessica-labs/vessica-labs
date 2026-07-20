@@ -1,29 +1,39 @@
-# Teams and Railway
+# Hosted Vessica on Railway
 
-<Availability status="preview" />
+<Availability status="available" />
 
-Hosted mode moves coordination to Postgres, runs remote sandboxes on Railway, and uses the hosted knowledge service with Postgres, pgvector, and durable embeddings.
+Hosted mode is the primary product path. It combines a Postgres-backed control plane, the hosted knowledge service, isolated Railway sandboxes, retained previews, and repository-specific checkpoints.
 
-## Promote a solo workspace
+## Set up a repository
 
 ```bash
-ves railway up --embedding-api-key-env EMBEDDING_API_KEY
+ves up --dry-run --json
+ves up
 ```
 
-The workflow provisions pinned release images, services, databases, secrets, and endpoints; migrates workplan and knowledge state; verifies health and representative context; then changes authority.
+The command discovers or creates one Vessica installation in the selected Railway workspace, resolves compatible images to immutable digests, provisions the services, attaches the current repository, prepares the harness, and verifies readiness. If setup stops, inspect or resume the same durable operation:
 
-## Knowledge promotion safety
+```bash
+ves up status --json
+ves up resume <operation-id> --yes --stream jsonl
+```
 
-1. Freeze local authority.
-2. Export an ordered checksummed snapshot.
-3. Import idempotently while preserving IDs and versions.
-4. Verify counts, hashes, relationships, and event watermark.
-5. Run a representative context request.
-6. Keep a read-only SQLite recovery copy.
-7. Switch to hosted authority only after success.
+## Purpose-built repository checkpoints
 
-## Remote sandboxes
+The first remote scan derives a repository checkpoint from the pinned worker toolchain. It contains a clean checkout, installed dependencies, package caches, the matching `ves` worker, and a reviewable environment profile.
 
-Railway sandboxes receive scoped variables and network mode at launch. Disk checkpoints preserve filesystem state only; runtime variables and network policy still belong to each new sandbox invocation.
+Later runs prefer that compatible checkpoint, create a fresh filesystem fork, and pull only the Git delta. Lockfile, harness, or toolchain changes invalidate the fingerprint and produce a new checkpoint. A successful full run can promote a refreshed clean checkpoint without blocking the active run.
 
-<Callout type="warning" title="Early access">Hosted behavior is operational but pre-1.0. Pin versions, preserve recovery copies, and validate upgrades in a non-production workspace first.</Callout>
+Secrets, Railway variables, provider credentials, and network policy are injected for each sandbox. They are never captured in the checkpoint.
+
+## Hosted knowledge
+
+Postgres-backed lexical retrieval works immediately without an embeddings key. Enable semantic-hybrid retrieval later when its additional relevance justifies the cost:
+
+```bash
+ves knowledge embeddings enable --api-key-env OPENAI_API_KEY --yes
+```
+
+Embedding jobs are durable and asynchronous. Lexical retrieval remains available while items are pending or if an embedding fails.
+
+<Callout type="warning" title="Pre-1.0 operations">Pin release versions, preserve recovery paths, and validate upgrades against a representative repository before changing production infrastructure.</Callout>

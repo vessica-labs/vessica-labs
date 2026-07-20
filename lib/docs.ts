@@ -6,8 +6,8 @@ const cli='https://github.com/vessica-labs/vessica-cli/blob/main/';
 export const docsNav:DocSection[]=[
  {title:'Getting started',links:[
   {title:'Welcome',slug:'',description:'What Vessica is and where to begin.',source:cli+'README.md',loader:()=>import('../app/docs/content/welcome.mdx')},
-  {title:'Install & prerequisites',slug:'installation',description:'Install ves and prepare the local toolchain.',source:cli+'README.md#installation',loader:()=>import('../app/docs/content/installation.mdx')},
-  {title:'Quick start',slug:'quick-start',description:'Initialize a repository and run the complete loop.',source:cli+'README.md#quick-start',loader:()=>import('../app/docs/content/quick-start.mdx')},
+  {title:'Install & prerequisites',slug:'installation',description:'Install the ves binary and Codex plugin.',source:cli+'README.md#installation',loader:()=>import('../app/docs/content/installation.mdx')},
+  {title:'Quick start',slug:'quick-start',description:'Attach a repository and run the hosted factory.',source:cli+'README.md#quick-start',loader:()=>import('../app/docs/content/quick-start.mdx')},
   {title:'Your first epic',slug:'first-epic',description:'Create, run, inspect, and approve an epic.',loader:()=>import('../app/docs/content/first-epic.mdx')},
   {title:'Dashboard',slug:'dashboard',description:'Open the embedded visual operating surface.',source:cli+'docs/Vessica_Dashboard_v1_PRD.md',loader:()=>import('../app/docs/content/dashboard.mdx')},
   {title:'Core concepts',slug:'concepts',description:'The Vessica object and workflow model.',loader:()=>import('../app/docs/content/concepts.mdx')},
@@ -29,7 +29,7 @@ export const docsNav:DocSection[]=[
   {title:'Retrieval & context',slug:'retrieval',description:'Scoping, ranking, citations, and explanations.',loader:()=>import('../app/docs/content/retrieval.mdx')},
  ]},
  {title:'Hosting & integrations',links:[
-  {title:'Teams & Railway',slug:'hosting',description:'Promote a solo workspace into hosted authority.',availability:'preview',loader:()=>import('../app/docs/content/hosting.mdx')},
+  {title:'Hosted Vessica',slug:'hosting',description:'Control plane, knowledge, checkpoints, and Railway sandboxes.',loader:()=>import('../app/docs/content/hosting.mdx')},
   {title:'Integrations',slug:'integrations',description:'Codex, GitHub, Linear, Railway, and other clients.',loader:()=>import('../app/docs/content/integrations.mdx')},
  ]},
  {title:'Reference & operations',links:[

@@ -1,32 +1,34 @@
 # Welcome to Vessica
 
-Vessica is a local-first engineering control plane for coding agents. It turns a Git repository into a durable workflow for planning, coding, validation, previews, pull requests, and evidence.
+Vessica is a hosted engineering control plane for coding agents. It turns a pushed Git repository and a product intent into a durable workflow for planning, parallel cloud execution, validation, previews, pull requests, and evidence.
 
-<Callout type="warning" title="Pre-1.0 software">The local workflow is usable today, but command contracts, pack formats, and hosted behavior may evolve before the first stable release. Codex is the production runner in the current release.</Callout>
+<Callout type="warning" title="Pre-1.0 software">The hosted workflow is operational today, but command contracts and infrastructure behavior may evolve before the first stable release. Codex is the production execution runner in the current release.</Callout>
 
 ## What problem does it solve?
 
-Coding agents are good at producing code. The harder problem is everything around the code: preserving context, coordinating parallel work, validating a coherent result, giving a human something real to review, and recording what happened.
+Coding agents are good at producing code. The harder problem is everything around the code: preserving context, coordinating parallel work, preparing the right environment, validating one coherent result, giving a human something real to review, and recording what happened.
 
-| Without a harness | With Vessica |
+| Without Vessica | With Vessica |
 | --- | --- |
-| Context lives in chat history | Versioned artifacts and durable knowledge live with the workspace |
-| Plans drift away from implementation | Artifacts and tickets remain tied to one epic and run |
-| Parallel agents collide | Claims, leases, dependencies, and waves coordinate work |
+| One agent works one thread at a time | Ready tickets fan out across isolated cloud sandboxes |
+| Context lives in chat history | Versioned artifacts and durable knowledge live in the hosted workspace |
+| Every clean environment repeats setup | Repository-specific checkpoints preserve the stack and dependencies |
+| Runs hide across terminal sessions | The control plane shows runs, sandboxes, memory, previews, and review actions |
 | A final diff is the only evidence | Events, checks, previews, PRs, and receipts remain inspectable |
 
 ## The shortest path
 
-1. [Install `ves`](/docs/installation).
-2. Initialize an existing Git repository.
-3. Install the default engineering harness.
+1. [Install the single `ves` binary](/docs/installation).
+2. Run `ves up` in an existing pushed Git repository.
+3. Let Vessica inspect the stack, prepare its harness, and build the repository checkpoint.
 4. Create an epic from a clear engineering intent.
-5. Run it with Codex, a live preview, and a draft pull request.
+5. Run it with parallel Codex workers, a live preview, and a draft pull request.
 6. Inspect the evidence and approve or refine the result.
 
 ```bash
 go install github.com/vessica-labs/vessica-cli/cmd/ves@latest
-ves version
+cd your-repository
+ves up
 ```
 
-<Callout type="tip" title="Agents use the same interface">Every agent-facing command supports stable JSON output. `ves prime --for codex` teaches the compact grammar and retrieves relevant workspace context.</Callout>
+<Callout type="tip" title="Use it from the agent you already have">Codex, Cursor, and Claude can invoke the same stable `ves` interface. The first-party Codex plugin adds dedicated Vessica workflows; Codex is the production runner inside hosted sandboxes today.</Callout>

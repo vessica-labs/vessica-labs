@@ -1,18 +1,18 @@
 # Retrieval and context
 
-`ves knowledge context` assembles active artifacts, instructions, relevant entities, decisions, facts, and work episodes for a specific task.
+`ves knowledge context` assembles active artifacts, instructions, relevant entities, decisions, facts, and work episodes for a specific task and repository.
 
 ```bash
 ves knowledge context --query "password reset security decisions" --json
 ```
 
-## Solo retrieval
+## Hosted lexical retrieval
 
-Solo mode uses SQLite FTS5 and BM25 lexical ranking. It reports `retrieval_mode: lexical` and `embedding_state: not_configured`. No API key or local model is required.
+Every hosted workspace starts with indexed lexical retrieval on Postgres. It is useful immediately, requires no embeddings key, and remains available regardless of semantic indexing state.
 
-## Hosted retrieval
+## Optional semantic-hybrid retrieval
 
-Hosted mode combines lexical and semantic signals through Postgres and pgvector. Embedding jobs are durable, asynchronous, bounded-retry records. Pending or failed embeddings never hide a memory from lexical retrieval.
+When enabled, Vessica combines lexical and semantic signals through Postgres and pgvector. Embedding jobs are durable, asynchronous, and bounded-retry records. Pending or failed embeddings never hide a memory from lexical retrieval.
 
 ## Explainability
 
@@ -21,3 +21,5 @@ Context responses expose ranking version, component weights, deterministic artif
 ## Scoping
 
 Workspace, repository, entity, lifecycle, provenance, and time filters keep retrieval relevant and prevent unrelated work from dominating the context window.
+
+<Callout type="tip" title="Shared context, bounded delivery">Agents retrieve the same durable knowledge through the CLI and plugin, but each request receives only the repository-scoped context relevant to the current task.</Callout>

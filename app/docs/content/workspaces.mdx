@@ -1,24 +1,23 @@
-# Workspaces and configuration
+# Workspaces and repositories
 
-A workspace is a Git repository initialized for Vessica. It owns committed operating definitions and ignored runtime state.
+A hosted Vessica workspace is the durable authority for repositories, epics, tickets, runs, artifacts, knowledge, integrations, and access. One workspace can attach multiple Git repositories while keeping every object repository-scoped.
 
-## Profiles
+## Attach a repository
 
 ```bash
-# Local solo authority
-ves init --profile solo --state sqlite --sandbox docker --runner codex
-
-# Shared coordination
-ves init --profile team --state postgres-url --db-url "$DATABASE_URL"
+cd your-repository
+ves up
 ```
 
-SQLite is for solo operation. Use Postgres when multiple humans or agents must coordinate against the same claims and run state.
+The repository must be pushed and have a reachable `origin`. Vessica records its remote, default branch, environment profile, harness contract, and compatible checkpoint.
+
+Run `ves up` in another repository to attach it to the same installation in the selected Railway workspace.
 
 ## Configuration precedence
 
 1. Command-line flags
 2. Environment variables
-3. Workspace configuration
+3. Repository configuration
 4. User configuration
 5. Defaults
 
@@ -28,4 +27,8 @@ Commit `AGENTS.md`, the repository guidance documents, `.vessica/config.yaml`, `
 
 Do not commit caches, local state, run data, sandboxes, or secrets under `.vessica`.
 
-<Callout type="warning" title="Never hand-edit authority">After hosted promotion, do not create an ordinary writable local fallback or manually change the knowledge mode. Use the verified promotion and recovery commands.</Callout>
+## Local development
+
+SQLite and Docker remain available under explicit `ves dev` workflows for contributors, tests, and recovery. They are not a second onboarding path and must not silently become writable authority for a hosted workspace.
+
+<Callout type="warning" title="Forget only the attachment">If local hosted metadata becomes stale, preview and confirm `ves workspace forget`. It clears the local attachment and credentials without deleting Railway resources or rewriting the repository harness.</Callout>
